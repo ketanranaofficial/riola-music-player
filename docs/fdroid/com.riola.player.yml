@@ -18,17 +18,8 @@ Builds:
     versionCode: 9
     commit: 91b44399991766fae43cec3ecaa7893bb9635839
     output: build/riola.apk
-    prebuild:
-      - mkdir -p $HOME/sdk-riola
-      - curl -Lo $HOME/sdk-riola/build-tools.zip https://dl.google.com/android/repository/build-tools_r34-linux.zip
-      - echo "e858c4b60069d0431051b225d384413b1643e1289b00a4825aed347f25bd510f  $HOME/sdk-riola/build-tools.zip"
-        | sha256sum -c -
-      - curl -Lo $HOME/sdk-riola/platform.zip https://dl.google.com/android/repository/platform-34-ext7_r03.zip
-      - echo "16fdb74c55e59ae3ef52def135aec713508467bd56d7dabcd8c9be31fa8b20f3  $HOME/sdk-riola/platform.zip"
-        | sha256sum -c -
-      - unzip -q $HOME/sdk-riola/build-tools.zip -d $HOME/sdk-riola
-      - unzip -q $HOME/sdk-riola/platform.zip -d $HOME/sdk-riola
-    build: BUILD_TOOLS=$HOME/sdk-riola/android-14 ANDROID_JAR=$HOME/sdk-riola/android-34/android.jar
+    prebuild: sdkmanager "build-tools;34.0.0" "platforms;android-34"
+    build: BUILD_TOOLS=$$SDK$$/build-tools/34.0.0 ANDROID_JAR=$$SDK$$/platforms/android-34/android.jar
       ./build.sh --clean --version-code $$VERCODE$$ --version-name $$VERSION$$
 
 AllowedAPKSigningKeys: 173c56b3d578230c2719a5dbb363b032c4580e677121e42ad6308f39aada18b3
